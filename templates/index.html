@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Resume & Job Matching</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI-Powered Resume Matcher</h1>
+            <p>Upload your resume and paste a job description to see how well you match.</p>
+        </header>
+
+        <main>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="resume">Upload Resume (PDF)</label>
+                    <div class="file-upload">
+                        <input type="file" id="resume" name="resume" accept=".pdf" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="job_description">Job Description</label>
+                    <textarea id="job_description" name="job_description" rows="6" placeholder="Paste the job description here..." required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn">Analyze Match</button>
+            </form>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing resume with Vector DB & AI... Please wait</p>
+            </div>
+
+            <div id="results" class="hidden result-card">
+                <h2>Matching Results</h2>
+                
+                <div class="score-section">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="matchScore">0</span>%
+                    </div>
+                    <p>Semantic Match Score (FAISS)</p>
+                </div>
+
+                <div class="skills-section">
+                    <div class="matched-skills">
+                        <h3>Matched Skills</h3>
+                        <div id="matchedSkillsList" class="tags"></div>
+                    </div>
+                    <div class="missing-skills">
+                        <h3>Missing Skills</h3>
+                        <div id="missingSkillsList" class="tags"></div>
+                    </div>
+                </div>
+
+                <div class="ai-suggestions">
+                    <h3>OpenAI Improvement Suggestions</h3>
+                    <div id="aiSuggestions"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
